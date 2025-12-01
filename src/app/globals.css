@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
+/* Light and soft background colors */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fefefe;
+  --foreground: #1a1a1a;
+  --orange-25: #fff7f0;
+  --red-25: #fef2f2;
+  --pink-25: #fdf2f8;
+  --blue-25: #eff6ff;
+  --indigo-25: #eef2ff;
+  --purple-25: #faf5ff;
+  --amber-25: #fffbeb;
+  --yellow-25: #fefce8;
+  --rose-25: #fff1f2;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Dark mode with proper colors */
+html.dark {
+  --background: #0f0f0f;
+  --foreground: #f5f5f5;
+  --background-light: linear-gradient(135deg, #1f1f23 0%, #2a1f3d 50%, #1e293b 100%);
+  --background-soft: linear-gradient(135deg, #18181b 0%, #27272a 50%, #374151 100%);
+  background-color: #0f0f0f;
+  color: #f5f5f5;
+}
+
+/* Ensure body inherits theme colors */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Force dark mode styling on body */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0f0f0f;
+  color: #f5f5f5;
+}
+
+/* Light mode explicit styling */
+html body {
+  background-color: #fefefe;
+  color: #1a1a1a;
+}
+
+/* Smooth transitions for theme changes */
+html {
+  transition: background-color 0.2s ease;
+}
+
+/* Enhanced scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #f97316, #ef4444);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #ea580c, #dc2626);
+}
+
+/* Dark mode scrollbar */
+html.dark ::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #f97316, #ef4444);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #fb923c, #f87171);
+}
+
+/* Additional utility classes */
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
 }
 
+/* Input field placeholder styling */
+input::placeholder,
+textarea::placeholder,
+select > option::placeholder {
+  color: #9ca3af;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder,
+html.dark select > option::placeholder {
+  color: #6b7280;
+}
+
+/* Ensure input text is visible */
+input,
+textarea,
+select {
+  color-scheme: light;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color-scheme: dark;
+}
+
+/* Smooth transitions for theme changes */
+html {
+  transition: color-scheme 0.3s ease;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
